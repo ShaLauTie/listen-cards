@@ -249,14 +249,14 @@ function openCard(id) {
   updateScore();
   show("play"); stage("stListen");
   document.getElementById("heardBtn").classList.remove("ready");
-  setTimeout(() => say("仔細聽喔", () => setTimeout(playSentence, 300)), 350);
+  setTimeout(() => say("仔細聽好", () => setTimeout(playSentence, 300)), 350);
 }
 function updateScore() { document.getElementById("score").textContent = cur ? `⭐ ${stars}` : ""; }
 
 function listening(on) {
   document.getElementById("ear").classList.toggle("on", on);
   document.getElementById("waves").classList.toggle("on", on);
-  document.getElementById("listenHint").textContent = on ? "仔細聽喔！" : "聽好了嗎？";
+  document.getElementById("listenHint").textContent = on ? "仔細聽好！" : "聽好了嗎？";
 }
 function playSentence() {
   busyGen++;
