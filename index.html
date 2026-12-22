@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聽力小卡</title>
+<meta name="theme-color" content="#fde68a">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👂</text></svg>">
+</head>
+<body>
+<div class="bg-dots"></div>
+
+<!-- 選卡片 -->
+<section id="home" class="screen active">
+  <h1>👂 聽力小卡</h1>
+  <p class="sub">只用耳朵聽！聽完先說一次，再回答問題</p>
+  <button class="big-btn random-btn" onclick="randomCard()">🎲 抽一張！</button>
+  <div id="levels"></div>
+  <details class="tips">
+    <summary>👩 爸媽看這裡</summary>
+    <ul>
+      <li>念題時不給孩子看螢幕，只用耳朵聽。</li>
+      <li>想搶答時先提醒：「等姨姨講完，換你說一次給媽媽聽，再回答問題！」</li>
+      <li>孩子說完答案，按「💡 公布答案」，會出現圖片；再按「答對了」或「再加油」。</li>
+      <li>每次挑 3～4 張見好就收，效果最好。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 玩一張 -->
+<section id="play" class="screen">
+  <div class="top">
+    <button class="back" onclick="goHome()">◀ 回卡片</button>
+    <span class="card-name" id="cardName"></span>
+    <span class="score" id="score"></span>
+  </div>
+
+  <!-- 1. 聽句子 -->
+  <div class="stage" id="stListen">
+    <div class="ear" id="ear">👂</div>
+    <div class="say-hint" id="listenHint">仔細聽喔！</div>
+    <div class="waves" id="waves"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="btn-row">
+      <button class="mid-btn" onclick="playSentence()">🔁 再聽一次</button>
+      <button class="big-btn" id="heardBtn" onclick="toRetell()">我聽好了 👉</button>
+    </div>
+  </div>
+
+  <!-- 2. 複誦 -->
+  <div class="stage" id="stRetell">
+    <div class="mouth">🗣️</div>
+    <div class="say-hint">換你說一次給媽媽聽！</div>
+    <div class="btn-row">
+      <button class="mid-btn" onclick="backToListen()">🔁 再聽一次</button>
+      <button class="big-btn" onclick="startQuestions()">說好了 👉</button>
+    </div>
+  </div>
+
+  <!-- 3. 問題 -->
+  <div class="stage" id="stQuestion">
+    <div class="qdots" id="qdots"></div>
+    <div class="qbubble" id="qBubble">
+      <div class="qnum" id="qNum"></div>
+      <div class="qmark">❓</div>
+      <div class="qtext" id="qText"></div>
+    </div>
+    <div class="btn-row">
+      <button class="mid-btn" onclick="playQuestion()">🔊 再聽題目</button>
+      <button class="big-btn reveal-btn" onclick="reveal()">💡 公布答案</button>
+    </div>
+  </div>
+
+  <!-- 4. 答案 -->
+  <div class="stage" id="stAnswer">
+    <div class="qtext small" id="aQ"></div>
+    <div class="pic" id="aPic"></div>
+    <div class="answer" id="aText"></div>
+    <div class="btn-row">
+      <button class="judge good" onclick="judge(true)">⭕ 答對了</button>
+      <button class="judge bad" onclick="judge(false)">💪 再加油</button>
+    </div>
+  </div>
+
+  <!-- 5. 結束 -->
+  <div class="stage" id="stEnd">
+    <div class="trophy">🏆</div>
+    <div class="end-stars" id="endStars"></div>
+    <div class="end-sentence" id="endSentence"></div>
+    <div class="recap" id="recap"></div>
+    <div class="btn-row">
+      <button class="mid-btn" onclick="openCard(cur.id)">🔁 再玩一次</button>
+      <button class="big-btn" onclick="nextCard()">下一張 👉</button>
+    </div>
+  </div>
+</section>
+
+<div id="fx"></div>
+<script src="cards.js?v=1"></script>
+<script src="voices.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
